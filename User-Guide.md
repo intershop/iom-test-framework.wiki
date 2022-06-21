@@ -7,7 +7,7 @@ You can add the IOM Test Framework to your project by adding the following depen
 
 ```xml
 <dependency>
-    <groupId>com.intershop.oms<groupId>
+    <groupId>com.intershop.oms</groupId>
     <artifactId>iom-test-framework</artifactId>
     <version>4.0.0</version>
     <scope>test</scope>
@@ -33,8 +33,9 @@ Example:
 ```
 mvn test -Dis.oms.testframework.configfile=path/to/config.yaml
 ```
+This "main" config file is supposed to hold all configurations that are valid across different environments (local, ci).
 
-## YAML structure
+## YAML structure - FULL example
 The YAML contains a `testframework` block as root, with servicetype-specific service configurations as child nodes.
 
 Example:
@@ -77,6 +78,15 @@ This is the general structure of the YAML:
 |Element|Description|
 |---|---|
 |testframework|root element|
+|&nbsp;&nbsp;default-endpoint|default endpoint configuration to simplify the rest of the configuration|
+|&nbsp;&nbsp;&nbsp;&nbsp;version|dummy placeholder - e.g. `V1`|
+|&nbsp;&nbsp;&nbsp;&nbsp;username|default username for all services|
+|&nbsp;&nbsp;&nbsp;&nbsp;password|default password for all services|
+|&nbsp;&nbsp;&nbsp;&nbsp;bearerAuthToken|default bearer auth token for all services, as an alternative to BasicAuth via user/password **// FIXME** this has to be renamed, don't use this yet|
+|&nbsp;&nbsp;&nbsp;&nbsp;endpoint|default endpoint|
+|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;host|default hostname|
+|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;port|default port (integer!)|
+|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;default protocol|protocol - usually `http` / `https`|
 |&nbsp;&nbsp;[service-type]|servicehandler type specific configurations|
 |&nbsp;&nbsp;&nbsp;&nbsp;[config-id]|name of the specific configuration|
 |&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;version|version of the service handler|
@@ -133,7 +143,47 @@ Example to replace those properties at runtime:
 ```
 mvn test -Ddb.host=dbhost.example -Diom.host=localhost
 ```
+## Defining a local / user config
+In addition to the main `testframework-config.yaml` the testframework will attempt to load `testframework-config.user.yaml`. The file overrides configurations from the main config file, it's supposed to include user / host specific configurations like endpoint, port and database credentials.
 
+## YAML structure - user config example & default endpoint
+
+The following user config example defines a default endpoint and environment specific database credentials:
+
+*testframework-config.user.yaml:*
+```yaml
+testframework:
+  default-endpoint:
+    version: "V1"
+    endpoint:
+      host: "localhost"
+      port: 8080
+      protocol: "http"
+    username: "admin"
+    password: "!InterShop00!"
+  database:
+    default:
+      version: "V1"
+      endpoint:
+        host: "localhost:5432"
+      username: "oms_user"
+      password: "OmsDB"
+      parameters:
+        dbName: "oms_db"
+```
+
+Defining a default endpoint and database credentials in the user config can drastically reduce the size of the main config - the following example is sufficient to to enable two ServiceHandlers:
+
+*testframework-config.yaml:*
+```yaml
+testframework:
+  order-service:
+    MyOrderService:
+      version: "V2_2"
+  supplier-service:
+    default:
+      version: "V2_11"
+```
 
 # Service Handlers - Reference
 
