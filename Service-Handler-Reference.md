@@ -1,8 +1,6 @@
-# Service Handlers - Reference
-
 The following tables will list all available service handlers with their configuration options, plus external references to the underlying API versions.
 
-## DbHandler - V1
+# DbHandler - V1
 **Note:** Currently only a single DbHandler may be configured. The service name **must** be `default` by convention.
 |Config Key|Example|Description|
 |---|---|---|
@@ -12,7 +10,7 @@ The following tables will list all available service handlers with their configu
 |password|`OmsDB`|db password|
 |parameters.dbName|`oms_db`|db name| 
 
-## OrderService - V2.0-V2.2
+# OrderService - V2.0-V2.2
 
 External Links:
 - v2.0: https://support.intershop.com/kb/2969Z7
@@ -31,7 +29,7 @@ External Links:
 
 *Note: Either User/PW based auth or token is required*
 
-## OrderStateService - V1, V2.0
+# OrderStateService - V1, V2.0
 
 External Links:
 - v1.0: https://support.intershop.com/kb/29400T
@@ -49,7 +47,7 @@ External Links:
 
 *Note: Either User/PW based auth or token is required*
 
-## RMA / ReturnRequestService V2, V2.10
+# RMA / ReturnRequestService V2, V2.10
 
 External Links:
 - v2: https://support.intershop.com/kb/2V9427
@@ -68,7 +66,7 @@ External Links:
 *Note: Either User/PW based auth or token is required*
 
 
-## ScheduleService V1.0
+# ScheduleService V1.0
 
 External Links:
 - v1.0: https://support.intershop.com/kb/29640E
@@ -85,7 +83,7 @@ External Links:
 
 *Note: Either User/PW based auth or token is required*
 
-## TransmissionService V1.0, V1.1
+# TransmissionService V1.0, V1.1
 
 External Links:
 - v1.0: https://support.intershop.com/kb/294A28
@@ -103,7 +101,7 @@ External Links:
 
 *Note: Either User/PW based auth or token is required*
 
-## SupplierService V1, V2.10, V2.11
+# SupplierService V1, V2.10, V2.11
 
 *Note: V1 is mislabeled, in practice it refers to IOM Communication API V2.9*
 
