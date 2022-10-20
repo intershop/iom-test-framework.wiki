@@ -113,7 +113,7 @@ The following values for [service-type] are available by default:
 |transmission-service|Transmission Service|
 |supplier-service|Supplier Service (dispatches, returns, responses)|
 
-For a full reference please check the [[Service-Handler-Reference.md|Service Handler Reference]]
+For a full reference please check the [[Service Handler Reference]]
 
 ## Using parameter substitution at runtime
 All configuration values can reference arbitrary system properties in the format `${some.system.prop}` - they will be resolved automatically at runtime. This can be used to dynamically configure the default IOM endpoint in CI environments.
