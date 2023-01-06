@@ -121,3 +121,20 @@ External Links:
 |bearerAuthToken|`xyz`|(x)|bearer auth token|
 
 *Note: Either User/PW based auth or token is required*
+
+# ReservationService V2.0
+
+External Links:
+- v2.10: https://support.intershop.com/kb/2778D5
+
+|Config Key|Example|Mandatory|Description|
+|---|---|---|---|
+|version|`V2_0`|x|fixed value|
+|endpoint.host|`localhost`|x|hostname of the target IOM instance|
+|endpoint.port|`80` *(default)*||endpoint port|
+|endpoint.protocol|`http` *(default)*, `https`||protocol|
+|username|`admin`|(x)|API user|
+|password|`!InterShop00!`|(x)|protocol|
+|bearerAuthToken|`xyz`|(x)|bearer auth token|
+
+*Note: Either User/PW based auth or token is required*
