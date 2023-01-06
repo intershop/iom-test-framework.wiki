@@ -112,6 +112,7 @@ The following values for [service-type] are available by default:
 |schedule-service|Schedule Service (Jobs)|
 |transmission-service|Transmission Service|
 |supplier-service|Supplier Service (dispatches, returns, responses)|
+|reservation-service|Reservation Service|
 
 For a full reference please check the [[Service Handler Reference]]
 
