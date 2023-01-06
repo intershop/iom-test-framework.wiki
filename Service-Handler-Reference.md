@@ -125,7 +125,7 @@ External Links:
 # ReservationService V2.0
 
 External Links:
-- v2.10: https://support.intershop.com/kb/2778D5
+- v2.0: https://support.intershop.com/kb/2778D5
 
 |Config Key|Example|Mandatory|Description|
 |---|---|---|---|
