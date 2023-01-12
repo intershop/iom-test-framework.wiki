@@ -127,10 +127,15 @@ External Links:
 External Links:
 - inventory service v2.0: https://support.intershop.com/kb/2940Y3
 - reservation service v2.0:
+
 Create reservation | 
+
 Update reservation | https://support.intershop.com/kb/2729Y4
+
 Get reservation | https://support.intershop.com/kb/A27786
+
 Delete reservation | 
+
 
 
 |Config Key|Example|Mandatory|Description|
