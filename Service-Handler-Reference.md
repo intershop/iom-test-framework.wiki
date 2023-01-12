@@ -122,10 +122,16 @@ External Links:
 
 *Note: Either User/PW based auth or token is required*
 
-# ReservationService V2.0
+# InmventoryService V2.0
 
 External Links:
-- v2.0: https://support.intershop.com/kb/2778D5
+- inventory service v2.0: https://support.intershop.com/kb/2940Y3
+- reservation service v2.0:
+Create reservation | 
+Update reservation | https://support.intershop.com/kb/2729Y4
+Get reservation | https://support.intershop.com/kb/A27786
+Delete reservation | 
+
 
 |Config Key|Example|Mandatory|Description|
 |---|---|---|---|
